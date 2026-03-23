@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos de Desarrollo y Diseño | Juvalu Innovación</title>
+    <meta name="description"
+        content="Explora nuestro portafolio de soluciones digitales. Desde sitios web corporativos hasta aplicaciones móviles complejas, conoce el trabajo de Juvalu.">
+    <meta name="keywords"
+        content="portfolio desarrollo web, proyectos apps móviles, casos de éxito juvalu, diseño digital argentina">
+    <link rel="canonical" href="https://juvalu.com.ar/proyectos.html">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #22d3ee;
+            --bg: #030712;
+            --text: #ffffff;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND (Consistent with Home) --- */
+        .mesh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%);
+            filter: blur(60px);
+            opacity: 0.5;
+        }
+
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.2;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HEADER SECTION --- */
+        header {
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        /* --- PORTFOLIO GRID --- */
+        .portfolio-container {
+            padding: 0 5% 100px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        .project-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background-size: cover;
+            background-position: center;
+            transition: 0.5s;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-info {
+            padding: 25px;
+        }
+
+        .project-category {
+            font-size: 0.7rem;
+            color: var(--primary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px 5%;
+            border-top: 1px solid var(--border);
+            padding: 80px 5% 40px;
+            background: rgba(3, 7, 18, 0.95);
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 400px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+            transform: translateX(5px);
+        }
+
+        .footer-links i {
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-container">
+        <div class="mesh-gradient"></div>
+    </div>
+    <div class="tech-grid"></div>
+
+    <nav>
+        <a href="index.html">
+            <img src="logo_juvalu1.png" alt="Juvalu Logo" class="logo-img" onerror="this.style.display='none'">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="proyectos.html" class="active">Proyectos</a></li>
+            <li><a href="index.html#contacto"
+                    onclick="window.location.href='index.html#contacto'; return false;">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <h1>Nuestro <span>Portafolio</span></h1>
+        <div id="adminControls" style="display: none; margin-top: 20px;">
+            <button class="filter-btn" onclick="toggleAdminModal()"
+                style="background: rgba(99, 102, 241, 0.2); border-color: var(--primary);">+ Agregar Proyecto</button>
+        </div>
+    </header>
+
+    <main class="portfolio-container">
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterProjects('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProjects('web')">Web</button>
+            <button class="filter-btn" onclick="filterProjects('app')">Apps</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+            <!-- Los proyectos se cargarán dinámicamente aquí -->
+        </div>
+    </main>
+
+    <!-- ADMIN MODAL -->
+    <div id="adminModal" class="admin-modal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:1000; justify-content:center; align-items:center;">
+        <div
+            style="background: #0f172a; padding: 40px; border: 1px solid var(--border); width: 90%; max-width: 500px; position: relative;">
+            <button onclick="toggleAdminModal()"
+                style="position:absolute; top:10px; right:10px; background:none; border:none; color:white; font-size:1.5rem; cursor:pointer;">&times;</button>
+            <h2 style="margin-bottom: 20px;">Nuevo Proyecto</h2>
+            <form id="addProjectForm">
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.8rem;">Título</label>
+                    <input type="text" id="pTitle" required
+                        style="width:100%; padding:10px; background:#1e293b; border:1px solid var(--border); color:white;">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.8rem;">Categoría</label>
+                    <select id="pCategory"
+                        style="width:100%; padding:10px; background:#1e293b; border:1px solid var(--border); color:white;">
+                        <option value="web">Desarrollo Web</option>
+                        <option value="app">Aplicación Móvil</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.8rem;">URL de la Imagen (Unsplash u
+                        otra)</label>
+                    <input type="url" id="pImg" required placeholder="https://images.unsplash.com/..."
+                        style="width:100%; padding:10px; background:#1e293b; border:1px solid var(--border); color:white;">
+                </div>
+                <div style="margin-bottom:15px;">
+                    <label style="display:block; margin-bottom:5px; font-size:0.8rem;">Descripción Breve</label>
+                    <textarea id="pDesc" required rows="3"
+                        style="width:100%; padding:10px; background:#1e293b; border:1px solid var(--border); color:white;"></textarea>
+                </div>
+                <button type="submit" class="filter-btn active" style="width:100%;">Guardar Proyecto</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-logo">
+                <img src="logo_juvalu1.png" alt="Juvalu Logo">
+                <p class="footer-desc">
+                    Arquitectura digital de próxima generación. Transformamos visiones complejas en ecosistemas
+                    digitales escalables y de alto impacto.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="proyectos.html">Proyectos</a></li>
+                    <li><a href="index.html#vision">Nuestra Visión</a></li>
+                    <li><a href="index.html#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto Directo</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://wa.me/542604233892" target="_blank">
+                            <i class="fab fa-whatsapp"></i> +54 260 4233892
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:juvalu.development@gmail.com">
+                            <i class="far fa-envelope"></i> juvalu.development@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://instagram.com/juvalu.development" target="_blank">
+                            <i class="fab fa-instagram"></i> @juvalu.development
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2026 JUVALU.COM - TODOS LOS DERECHOS RESERVADOS
+        </div>
+    </footer>
+
+    <script>
+        let allProjects = [];
+
+        // Cargar proyectos al iniciar
+        async function loadProjects() {
+            try {
+                const response = await fetch('/api/projects');
+                allProjects = await response.json();
+                renderProjects(allProjects);
+            } catch (error) {
+                console.error("Error cargando proyectos:", error);
+            }
+        }
+
+        function renderProjects(projects) {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
+
+            if (projects.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">Aún no hay proyectos. ¡Agrega el primero!</p>';
+                return;
+            }
+
+            projects.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card visible';
+                card.setAttribute('data-category', p.category);
+                card.innerHTML = `
+                    <div class="project-img" style="background-image: url('${p.img}')"></div>
+                    <div class="project-info">
+                        <span class="project-category">${p.category === 'web' ? 'Desarrollo Web' : 'Aplicación Móvil'}</span>
+                        <h3 class="project-title">${p.title}</h3>
+                        <p class="project-desc">${p.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProjects(category) {
+            const btns = document.querySelectorAll('.filter-tabs .filter-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('active');
+                if ((category === 'all' && btn.innerText === 'Todos') ||
+                    (category === 'web' && btn.innerText === 'Web') ||
+                    (category === 'app' && btn.innerText === 'Apps')) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (category === 'all') {
+                renderProjects(allProjects);
+            } else {
+                renderProjects(allProjects.filter(p => p.category === category));
+            }
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        }
+
+        document.getElementById('addProjectForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const newProject = {
+                title: document.getElementById('pTitle').value,
+                category: document.getElementById('pCategory').value,
+                img: document.getElementById('pImg').value,
+                desc: document.getElementById('pDesc').value
+            };
+
+            try {
+                const response = await fetch('/api/projects', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(newProject)
+                });
+
+                if (response.ok) {
+                    await loadProjects();
+                    toggleAdminModal();
+                    document.getElementById('addProjectForm').reset();
+                    alert("¡Proyecto agregado con éxito!");
+                }
+            } catch (error) {
+                alert("Error al guardar el proyecto.");
+            }
+        });
+
+        function checkAdmin() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('admin') === 'true') {
+                document.getElementById('adminControls').style.display = 'block';
+            }
+        }
+
+        window.onload = () => {
+            loadProjects();
+            checkAdmin();
+        };
+    </script>
+</body>
+
+</html>

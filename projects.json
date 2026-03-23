@@ -1,0 +1,20 @@
+[
+    {
+        "title": "Ecosistemas Digitales",
+        "category": "web",
+        "img": "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&q=80&w=800",
+        "desc": "Diseñamos y desarrollamos sitios web corporativos que no solo informan, sino que proyectan una imagen profesional y escalable para tu negocio."
+    },
+    {
+        "title": "Soluciones Móviles",
+        "category": "app",
+        "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+        "desc": "Creamos aplicaciones intuitivas para iOS y Android, enfocadas en resolver las necesidades diarias de tus usuarios de forma eficiente."
+    },
+    {
+        "title": "Plataformas de Gestión",
+        "category": "web",
+        "img": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800",
+        "desc": "Webs dinámicas para la administración de procesos internos, control de inventarios o bases de datos complejas bajo entorno seguro."
+    }
+]

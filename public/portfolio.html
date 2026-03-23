@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5EQ60Z758"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-N5EQ60Z758');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | GeoMap Pro - Juvalu Innovación</title>
+    <meta name="description"
+        content="Explora el portfolio de Juvalu. Conoce GeoMap Pro, nuestra solución de vanguardia para topografía e ingeniería con visualización 3D y precisión RTK.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #22d3ee;
+            --bg: #030712;
+            --text: #ffffff;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- INNOVATIVE MESH BACKGROUND --- */
+        .mesh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            background-image:
+                radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 0% 50%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 50%, hsla(253, 16%, 7%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 50%, hsla(339, 49%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(339, 49%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 50% 100%, hsla(225, 39%, 30%, 1) 0, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(253, 16%, 7%, 1) 0, transparent 50%);
+            filter: blur(60px);
+            animation: moveMesh 20s infinite alternate linear;
+        }
+
+        @keyframes moveMesh {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.2) rotate(5deg); }
+        }
+
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            -webkit-mask-image: radial-gradient(circle at center, black, transparent 80%);
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            opacity: 0.3;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-img {
+            height: 80px;
+            width: auto;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- PORTFOLIO HEADER --- */
+        .portfolio-header {
+            padding: 80px 5% 40px;
+            text-align: center;
+        }
+
+        .portfolio-header h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-header h1 span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- PORTFOLIO CONTENT --- */
+        .portfolio-showcase {
+            padding: 60px 5% 100px;
+        }
+
+        .portfolio-content {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .carousel-view {
+            position: relative;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .indicator.active {
+            background: var(--primary);
+            width: 25px;
+            border-radius: 4px;
+        }
+
+        .portfolio-text .app-name {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-text h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .portfolio-text h2 span {
+            color: var(--primary);
+        }
+
+        .feature-points {
+            list-style: none;
+            margin: 30px 0;
+        }
+
+        .feature-points li {
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            color: var(--text-muted);
+        }
+
+        .feature-points li i {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .attribution {
+            display: block;
+            margin-top: 40px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .attribution span {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        /* --- CONTACT SECTION (MODAL STYLE) --- */
+        .contact-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 7, 18, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+            overflow-y: auto;
+            padding: 40px 0;
+        }
+
+        .contact-section.modal-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .contact-card {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 900px;
+            position: relative;
+            border: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .social-links {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: var(--text);
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .social-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+        }
+
+        .social-item i { font-size: 1.5rem; width: 30px; text-align: center; }
+        .social-item.whatsapp i { color: #25d366; }
+        .social-item.instagram i { color: #e1306c; }
+        .social-item.email i { color: var(--accent); }
+
+        .form-group { margin-bottom: 25px; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 15px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+        }
+
+        footer {
+            padding: 50px 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 968px) {
+            .portfolio-content { grid-template-columns: 1fr; gap: 40px; }
+            .portfolio-text { order: -1; text-align: center; }
+            .contact-card { grid-template-columns: 1fr; padding: 30px; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-container">
+        <div class="mesh-gradient"></div>
+    </div>
+    <div class="tech-grid"></div>
+
+    <nav>
+        <a href="index.html">
+            <img src="logo_juvalu1.png" alt="Juvalu Logo" class="logo-img" onerror="this.style.display='none'">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="portfolio.html" class="active">Portfolio</a></li>
+            <li><a href="javascript:void(0)" onclick="toggleModal()">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <header class="portfolio-header reveal">
+        <h1>Nuestro <span>Portfolio</span></h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Explora nuestras soluciones digitales especializadas y casos de éxito en ingeniería y desarrollo.</p>
+    </header>
+
+    <main>
+        <section id="portfolio" class="portfolio-showcase reveal">
+            <div class="portfolio-content">
+                <div class="carousel-view">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="01_Hero_Mockup.png" alt="GeoMap Pro Hero Dashboard"></div>
+                        <div class="carousel-slide"><img src="02_Login_Screen.png" alt="GeoMap Pro Login"></div>
+                        <div class="carousel-slide"><img src="03_Dashboard.png" alt="GeoMap Pro Dashboard"></div>
+                        <div class="carousel-slide"><img src="geomap_3d_terrain_mockup_1774122865482.png" alt="GeoMap Pro 3D Analysis"></div>
+                    </div>
+                    <div class="carousel-nav">
+                        <div class="carousel-btn prev" onclick="moveCarousel(-1)"><i class="fas fa-chevron-left"></i></div>
+                        <div class="carousel-btn next" onclick="moveCarousel(1)"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="portfolio-text">
+                    <span class="app-name">GeoMap Pro | Surveying Solution</span>
+                    <h2>Tecnología de <span>Precisión</span> en Campo</h2>
+                    <ul class="feature-points">
+                        <li><i class="fas fa-cube"></i> <span><strong>Análisis 3D de Terreno:</strong> Visualización de mallas y mapas de calor Cut/Fill en tiempo real.</span></li>
+                        <li><i class="fas fa-satellite-dish"></i> <span><strong>Gestión RTK Avanzada:</strong> Soporte multi-zona y comunicación fluida Base/Rover.</span></li>
+                        <li><i class="fas fa-compass"></i> <span><strong>Cockpit de Replanteo:</strong> Interfaz HUD de alta precisión con brújula 3D dinámica.</span></li>
+                        <li><i class="fas fa-calculator"></i> <span><strong>Cálculo de Volúmenes:</strong> Análisis preciso de movimiento de suelos y balance neto (m³).</span></li>
+                    </ul>
+                    <p style="color: var(--text-muted); line-height: 1.6;">Una herramienta revolucionaria diseñada para ingenieros y topógrafos que exigen el máximo rendimiento y una estética futurista en sus operaciones diarias.</p>
+                    
+                    <div class="attribution">Imágenes creadas con excelencia por <span>juvalu.com</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aquí se podrían agregar más proyectos de portfolio en el futuro -->
+    </main>
+
+    <section id="contacto" class="contact-section">
+        <div class="contact-card">
+            <button class="close-modal" onclick="toggleModal()">&times;</button>
+            <div class="contact-info-panel">
+                <h2 style="margin-bottom: 20px; font-weight: 900;">Acceso Directo</h2>
+                <div class="social-links">
+                    <a href="https://wa.me/542604233892" target="_blank" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="social-details"><h4>WhatsApp</h4><span>2604233892</span></div>
+                    </a>
+                    <a href="mailto:juvalu.development@gmail.com" class="social-item email">
+                        <i class="far fa-envelope"></i>
+                        <div class="social-details"><h4>Email</h4><span>juvalu.development@gmail.com</span></div>
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form-panel">
+                <h2 style="margin-bottom: 20px; font-weight: 900;">Presupuesto</h2>
+                <form action="https://formsubmit.co/juvalu.development@gmail.com" method="POST" id="contactForm">
+                    <div class="form-group"><input type="text" name="name" placeholder="Nombre completo" required></div>
+                    <div class="form-group"><input type="email" name="email" placeholder="Correo electrónico" required></div>
+                    <div class="form-group"><textarea name="message" rows="4" placeholder="Cuéntanos..." required></textarea></div>
+                    <button type="submit" class="btn btn-fill" style="width: 100%;">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 JUVALU.COM - INNOVATIVE DEVELOPMENT LAB
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Carousel Logic
+            let currentSlide = 0;
+            const track = document.getElementById('carouselTrack');
+            const totalSlides = document.querySelectorAll('.carousel-slide').length;
+            const indicatorsContainer = document.getElementById('carouselIndicators');
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `indicator ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(dot);
+            }
+
+            window.moveCarousel = (direction) => {
+                currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+                updateCarousel();
+            };
+
+            const goToSlide = (index) => {
+                currentSlide = index;
+                updateCarousel();
+            };
+
+            const updateCarousel = () => {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                document.querySelectorAll('.indicator').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            };
+
+            setInterval(() => moveCarousel(1), 8000);
+
+            // Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Modal
+            window.toggleModal = () => {
+                const modal = document.getElementById('contacto');
+                modal.classList.toggle('modal-active');
+            };
+        });
+    </script>
+</body>
+</html>
