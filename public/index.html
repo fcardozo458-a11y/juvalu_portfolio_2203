@@ -1176,14 +1176,15 @@
 
             <div class="contact-form-panel">
                 <h2 style="margin-bottom: 20px; font-weight: 900;">Presupuesto</h2>
-                <form action="https://formsubmit.co/juvalu.development@gmail.com" method="POST" id="contactForm">
-                    <input type="hidden" name="_subject" value="¡Nueva solicitud de proyecto en Juvalu!">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="false">
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    <input type="hidden" name="access_key" value="a0bd0fdc-5d7b-4adf-9b59-5eea14cabd31">
+                    <input type="hidden" name="subject" value="¡Nueva solicitud de proyecto en Juvalu!">
+                    <input type="hidden" name="from_name" value="Juvalu Web">
+                    <input type="hidden" name="redirect" value="false">
 
                     <!-- Honeypot (Invisible para humanos) -->
                     <div style="display:none;">
-                        <input type="text" name="_honey" value="">
+                        <input type="checkbox" name="botcheck">
                     </div>
 
                     <div class="form-group">
@@ -1371,7 +1372,8 @@
                         }
                     });
 
-                    if (response.ok) {
+                    const result = await response.json();
+                    if (result.success) {
                         alert('✅ ¡Recibido! Nos pondremos en contacto.');
                         form.reset();
                         toggleModal();
