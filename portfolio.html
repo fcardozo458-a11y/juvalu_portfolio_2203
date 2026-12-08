@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5EQ60Z758"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-N5EQ60Z758');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | GeoMap Pro & Enterprise Engineering - Juvalu</title>
+    <meta name="description"
+        content="Explore Juvalu's engineering portfolio featuring GeoMap Pro—real-time 3D terrain analysis, multi-zone RTK telemetry, and volumetric computation.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://juvalu.com.ar/portfolio.html">
+    <meta property="og:title" content="Portfolio | GeoMap Pro - Juvalu Global Engineering">
+    <meta property="og:description"
+        content="Case studies in precision engineering, 3D visualization, and scalable software architecture.">
+    <meta property="og:image" content="https://juvalu.com.ar/01_Hero_Mockup.png">
+    <link rel="icon" type="image/png" href="logo_juvalu1.png">
+    <link rel="canonical" href="https://juvalu.com.ar/portfolio.html">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-bright: #818cf8;
+            --secondary: #a855f7;
+            --accent: #22d3ee;
+            --bg: #030712;
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-strong: rgba(15, 23, 42, 0.94);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --max-w: 1280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND --- */
+        .mesh-container {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 130%;
+            height: 130%;
+            top: -15%;
+            left: -15%;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.22) 0, transparent 45%),
+                radial-gradient(at 85% 15%, rgba(168, 85, 247, 0.16) 0, transparent 45%),
+                radial-gradient(at 50% 85%, rgba(34, 211, 238, 0.12) 0, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.9) 0, transparent 70%);
+            filter: blur(70px);
+            animation: moveMesh 22s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveMesh {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.12) rotate(4deg); }
+        }
+
+        .tech-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+            mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 200;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(3, 7, 18, 0.85);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-img {
+            height: 46px;
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.45));
+        }
+
+        .logo-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.25s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.45);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.32);
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 79px;
+            left: 0;
+            width: 100%;
+            background: rgba(3, 7, 18, 0.97);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 5% 2rem;
+            z-index: 190;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* --- PORTFOLIO HEADER --- */
+        .portfolio-header {
+            padding: 80px 5% 40px;
+            text-align: center;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .portfolio-header h1 {
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .portfolio-header h1 span {
+            background: linear-gradient(135deg, #ffffff 10%, var(--primary-bright) 55%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- PORTFOLIO SHOWCASE --- */
+        .portfolio-showcase {
+            padding: 40px 5% 110px;
+        }
+
+        .portfolio-content {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 56px;
+            align-items: center;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        .carousel-view {
+            position: relative;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 18px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .carousel-btn {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: 0.25s;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary);
+            box-shadow: 0 0 18px var(--primary);
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .indicator.active {
+            background: var(--accent);
+            width: 26px;
+            border-radius: 4px;
+        }
+
+        .portfolio-text .app-name {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 2.5px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .portfolio-text h2 {
+            font-size: clamp(2rem, 3.8vw, 2.85rem);
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.1;
+        }
+
+        .portfolio-text h2 span {
+            color: var(--primary-bright);
+        }
+
+        .feature-points {
+            list-style: none;
+            margin: 26px 0;
+        }
+
+        .feature-points li {
+            margin-bottom: 14px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            color: #cbd5e1;
+            font-size: 0.96rem;
+        }
+
+        .feature-points li i {
+            color: var(--accent);
+            margin-top: 5px;
+        }
+
+        .btn-primary-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+            padding: 0.95rem 1.85rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 10px 28px rgba(99, 102, 241, 0.35);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .btn-primary-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(99, 102, 241, 0.55);
+        }
+
+        .attribution {
+            display: block;
+            margin-top: 32px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+        }
+
+        .attribution span {
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* --- CONTACT MODAL --- */
+        .contact-section {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            overflow-y: auto;
+            padding: 30px 15px;
+        }
+
+        .contact-section.modal-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .contact-card {
+            background: var(--surface-strong);
+            padding: 46px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 960px;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            font-size: 1.7rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            line-height: 1;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #ffffff;
+            transform: rotate(90deg);
+        }
+
+        .contact-info-panel {
+            border-right: 1px solid var(--border);
+            padding-right: 24px;
+        }
+
+        .social-links {
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text);
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.25s;
+        }
+
+        .social-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .social-item i { font-size: 1.35rem; width: 28px; text-align: center; }
+        .social-item.whatsapp i { color: #25d366; }
+        .social-item.instagram i { color: #e1306c; }
+        .social-item.email i { color: var(--accent); }
+
+        .social-details h4 {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-details span {
+            font-weight: 600;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+        }
+
+        .form-group select option {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .captcha-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.55);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        footer {
+            padding: 40px 5%;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            letter-spacing: 0.8px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .portfolio-content { grid-template-columns: 1fr; gap: 40px; }
+            .portfolio-text { order: -1; }
+            .nav-cta { display: none; }
+        }
+
+        @media (max-width: 820px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: inline-flex; }
+            .contact-section { align-items: flex-start; }
+            .contact-card { grid-template-columns: 1fr; padding: 28px 22px; margin: 10px 0; }
+            .contact-info-panel {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 24px;
+            }
+            .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-container">
+        <div class="mesh-gradient"></div>
+    </div>
+    <div class="tech-grid"></div>
+
+    <nav>
+        <a href="index.html" class="logo-container">
+            <img src="logo_juvalu1.png" alt="Juvalu Logo" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-brand">
+                <span class="logo-text">JUVALU</span>
+                <span class="logo-sub" data-i18n="brand_sub">Ingeniería Digital</span>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+                <li><a href="index.html#soluciones" data-i18n="nav_solutions">Soluciones</a></li>
+                <li><a href="portfolio.html" class="active" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li><a href="javascript:void(0)" onclick="toggleModal()" data-i18n="nav_contact">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="es" onclick="setLanguage('es')">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="javascript:void(0)" onclick="toggleModal()" class="nav-cta" data-i18n="nav_cta">Iniciar Proyecto</a>
+                <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html" onclick="closeMobileMenu()" data-i18n="nav_home">Inicio</a>
+        <a href="index.html#soluciones" onclick="closeMobileMenu()" data-i18n="nav_solutions">Soluciones</a>
+        <a href="portfolio.html" onclick="closeMobileMenu()" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="javascript:void(0)" onclick="closeMobileMenu(); toggleModal();" data-i18n="nav_cta">Iniciar Proyecto</a>
+    </div>
+
+    <header class="portfolio-header reveal">
+        <span class="section-eyebrow" data-i18n="port_eyebrow">Casos de Éxito Globales</span>
+        <h1 data-i18n="port_title">Nuestro <span>Portfolio</span></h1>
+        <p style="color: var(--text-muted); max-width: 640px; margin: 0 auto;" data-i18n="port_subtitle">
+            Explora nuestras soluciones digitales especializadas y casos de éxito en ingeniería de software, visualización 3D y plataformas empresariales.
+        </p>
+    </header>
+
+    <main>
+        <section id="portfolio" class="portfolio-showcase reveal">
+            <div class="portfolio-content">
+                <div class="carousel-view">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="01_Hero_Mockup.png" alt="GeoMap Pro Hero Dashboard"></div>
+                        <div class="carousel-slide"><img src="02_Login_Screen.png" alt="GeoMap Pro Login"></div>
+                        <div class="carousel-slide"><img src="03_Dashboard.png" alt="GeoMap Pro Dashboard"></div>
+                        <div class="carousel-slide"><img src="geomap_3d_terrain_mockup_1774122865482.png" alt="GeoMap Pro 3D Analysis"></div>
+                    </div>
+                    <div class="carousel-nav">
+                        <div class="carousel-btn prev" onclick="moveCarousel(-1)"><i class="fas fa-chevron-left"></i></div>
+                        <div class="carousel-btn next" onclick="moveCarousel(1)"><i class="fas fa-chevron-right"></i></div>
+                    </div>
+                    <div class="carousel-indicators" id="carouselIndicators"></div>
+                </div>
+
+                <div class="portfolio-text">
+                    <span class="app-name">GeoMap Pro | Surveying Solution</span>
+                    <h2 data-i18n="geo_title">Tecnología de <span>Precisión</span> en Campo</h2>
+                    <ul class="feature-points">
+                        <li><i class="fas fa-cube"></i> <span data-i18n="geo_pt1"><strong>Análisis 3D de Terreno:</strong> Visualización de mallas y mapas de calor Cut/Fill en tiempo real.</span></li>
+                        <li><i class="fas fa-satellite-dish"></i> <span data-i18n="geo_pt2"><strong>Gestión RTK Avanzada:</strong> Soporte multi-zona y comunicación fluida Base/Rover.</span></li>
+                        <li><i class="fas fa-compass"></i> <span data-i18n="geo_pt3"><strong>Cockpit de Replanteo:</strong> Interfaz HUD de alta precisión con brújula 3D dinámica.</span></li>
+                        <li><i class="fas fa-calculator"></i> <span data-i18n="geo_pt4"><strong>Cálculo de Volúmenes:</strong> Análisis preciso de movimiento de suelos y balance neto (m³).</span></li>
+                    </ul>
+                    <p style="color: var(--text-muted); line-height: 1.65;" data-i18n="geo_desc">
+                        Una herramienta de nivel empresarial diseñada para ingenieros y topógrafos que exigen máximo rendimiento, confiabilidad y una experiencia visual superior en operaciones críticas.
+                    </p>
+
+                    <a href="javascript:void(0)" onclick="toggleModal()" class="btn-primary-cta">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="geo_cta">Solicitar solución similar</span>
+                    </a>
+
+                    <div class="attribution" data-i18n="geo_attr">Arquitectura e interfaz diseñadas por <span>juvalu.com.ar</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="contacto" class="contact-section" aria-hidden="true">
+        <div class="contact-card">
+            <button type="button" class="close-modal" onclick="toggleModal()" aria-label="Close">&times;</button>
+
+            <div class="contact-info-panel">
+                <span class="section-eyebrow" data-i18n="modal_eyebrow">Atención Directa</span>
+                <h2 style="margin-bottom: 14px; font-weight: 800; font-size: 1.85rem;" data-i18n="modal_info_title">Conectemos tu proyecto</h2>
+                <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="modal_info_desc">
+                    Atendemos consultas empresariales en español e inglés. Elegí tu canal preferido o completá el formulario para recibir una respuesta en menos de 24 h.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://wa.me/542604233892" target="_blank" rel="noopener" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="social-details">
+                            <h4>WhatsApp</h4>
+                            <span>+54 9 2604233892</span>
+                        </div>
+                    </a>
+                    <a href="mailto:juvalu.development@gmail.com" class="social-item email">
+                        <i class="far fa-envelope"></i>
+                        <div class="social-details">
+                            <h4>Email</h4>
+                            <span>juvalu.development@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="https://instagram.com/juvalu.development" target="_blank" rel="noopener" class="social-item instagram">
+                        <i class="fab fa-instagram"></i>
+                        <div class="social-details">
+                            <h4>Instagram</h4>
+                            <span>@juvalu.development</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-panel">
+                <h2 style="margin-bottom: 18px; font-weight: 800; font-size: 1.75rem;" data-i18n="modal_form_title">Solicitar Propuesta</h2>
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    <input type="hidden" name="access_key" value="a0bd0fdc-5d7b-4adf-9b59-5eea14cabd31">
+                    <input type="hidden" name="subject" value="¡Nueva solicitud de proyecto en Juvalu!">
+                    <input type="hidden" name="from_name" value="Juvalu Web">
+                    <input type="hidden" name="redirect" value="false">
+                    <div style="display:none;"><input type="checkbox" name="botcheck"></div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Nombre completo" data-i18n-placeholder="ph_name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="company" placeholder="Empresa / Organización (opcional)" data-i18n-placeholder="ph_company">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Correo corporativo o personal" data-i18n-placeholder="ph_email" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="project_type">
+                                <option value="Plataforma Web / SaaS" data-i18n="opt_web">Plataforma Web / SaaS</option>
+                                <option value="App Móvil a Medida" data-i18n="opt_app">App Móvil a Medida</option>
+                                <option value="Arquitectura API & Cloud" data-i18n="opt_api">Arquitectura API & Cloud</option>
+                                <option value="Diseño UI/UX & Producto" data-i18n="opt_ux">Diseño UI/UX & Producto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="message" rows="3" placeholder="Cuéntanos sobre tu proyecto, objetivos y plazos..." data-i18n-placeholder="ph_message" required></textarea>
+                    </div>
+
+                    <div class="form-group captcha-box">
+                        <label id="math-label" style="margin-bottom: 6px; display: block;">
+                            <span data-i18n="captcha_label">Verificación:</span> <span id="math-problem">5 + 3 = ?</span>
+                        </label>
+                        <input type="number" id="math-answer" placeholder="Tu respuesta" data-i18n-placeholder="ph_captcha" required
+                            style="border-color: var(--primary); padding: 9px 12px;">
+                    </div>
+
+                    <button type="submit" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="btn_send">Enviar Solicitud</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 JUVALU.COM.AR — GLOBAL DIGITAL ENGINEERING LAB
+    </footer>
+
+    <script>
+        const TRANSLATIONS = {
+            es: {
+                brand_sub: 'Ingeniería Digital',
+                nav_home: 'Inicio',
+                nav_solutions: 'Soluciones',
+                nav_portfolio: 'Portfolio',
+                nav_contact: 'Contacto',
+                nav_cta: 'Iniciar Proyecto',
+                port_eyebrow: 'Casos de Éxito Globales',
+                port_title: 'Nuestro <span>Portfolio</span>',
+                port_subtitle: 'Explora nuestras soluciones digitales especializadas y casos de éxito en ingeniería de software, visualización 3D y plataformas empresariales.',
+                geo_title: 'Tecnología de <span>Precisión</span> en Campo',
+                geo_pt1: '<strong>Análisis 3D de Terreno:</strong> Visualización de mallas y mapas de calor Cut/Fill en tiempo real.',
+                geo_pt2: '<strong>Gestión RTK Avanzada:</strong> Soporte multi-zona y comunicación fluida Base/Rover.',
+                geo_pt3: '<strong>Cockpit de Replanteo:</strong> Interfaz HUD de alta precisión con brújula 3D dinámica.',
+                geo_pt4: '<strong>Cálculo de Volúmenes:</strong> Análisis preciso de movimiento de suelos y balance neto (m³).',
+                geo_desc: 'Una herramienta de nivel empresarial diseñada para ingenieros y topógrafos que exigen máximo rendimiento, confiabilidad y una experiencia visual superior en operaciones críticas.',
+                geo_cta: 'Solicitar solución similar',
+                geo_attr: 'Arquitectura e interfaz diseñadas por <span>juvalu.com.ar</span>',
+                modal_eyebrow: 'Atención Directa',
+                modal_info_title: 'Conectemos tu proyecto',
+                modal_info_desc: 'Atendemos consultas empresariales en español e inglés. Elegí tu canal preferido o completá el formulario para recibir una respuesta en menos de 24 h.',
+                modal_form_title: 'Solicitar Propuesta',
+                ph_name: 'Nombre completo',
+                ph_company: 'Empresa / Organización (opcional)',
+                ph_email: 'Correo corporativo o personal',
+                ph_message: 'Cuéntanos sobre tu proyecto, objetivos y plazos...',
+                ph_captcha: 'Tu respuesta',
+                opt_web: 'Plataforma Web / SaaS',
+                opt_app: 'App Móvil a Medida',
+                opt_api: 'Arquitectura API & Cloud',
+                opt_ux: 'Diseño UI/UX & Producto',
+                captcha_label: 'Verificación:',
+                btn_send: 'Enviar Solicitud',
+                alert_captcha: '❌ Respuesta incorrecta del desafío matemático. Por favor, intenta de nuevo.',
+                alert_sending: 'Enviando...',
+                alert_success: '✅ ¡Recibido! Nos pondremos en contacto.',
+                alert_error: '❌ Hubo un problema. Por favor, intenta de nuevo.',
+                alert_network: '❌ Error de conexión. Intenta más tarde.'
+            },
+            en: {
+                brand_sub: 'Digital Engineering',
+                nav_home: 'Home',
+                nav_solutions: 'Solutions',
+                nav_portfolio: 'Portfolio',
+                nav_contact: 'Contact',
+                nav_cta: 'Start Project',
+                port_eyebrow: 'Global Case Studies',
+                port_title: 'Our <span>Portfolio</span>',
+                port_subtitle: 'Explore our specialized digital products and enterprise case studies in software engineering, 3D visualization, and mission-critical platforms.',
+                geo_title: 'Field <span>Precision</span> Engineering',
+                geo_pt1: '<strong>3D Terrain Analysis:</strong> Real-time surface mesh visualization and Cut/Fill heatmaps.',
+                geo_pt2: '<strong>Advanced RTK Management:</strong> Multi-zone support and seamless Base/Rover telemetry.',
+                geo_pt3: '<strong>Stakeout Cockpit:</strong> High-precision HUD interface with dynamic 3D compass.',
+                geo_pt4: '<strong>Volumetric Computation:</strong> Accurate earthworks analytics and net volume balance (m³).',
+                geo_desc: 'An enterprise-grade platform built for civil engineers and surveyors demanding top-tier performance, field reliability, and executive visual clarity.',
+                geo_cta: 'Request Similar Solution',
+                geo_attr: 'Architecture & interface engineered by <span>juvalu.com.ar</span>',
+                modal_eyebrow: 'Direct Channel',
+                modal_info_title: "Let's discuss your project",
+                modal_info_desc: 'We work with leadership teams in English and Spanish. Reach us directly or submit the brief for a response within 24 hours.',
+                modal_form_title: 'Request a Proposal',
+                ph_name: 'Full name',
+                ph_company: 'Company / Organization (optional)',
+                ph_email: 'Work or personal email',
+                ph_message: 'Tell us about your project, goals, and target timeline...',
+                ph_captcha: 'Your answer',
+                opt_web: 'Web Platform / SaaS',
+                opt_app: 'Custom Mobile App',
+                opt_api: 'API & Cloud Architecture',
+                opt_ux: 'UI/UX Product Design',
+                captcha_label: 'Verification:',
+                btn_send: 'Send Request',
+                alert_captcha: '❌ Incorrect math verification answer. Please try again.',
+                alert_sending: 'Sending...',
+                alert_success: '✅ Received! Our team will contact you shortly.',
+                alert_error: '❌ Something went wrong. Please try again.',
+                alert_network: '❌ Connection error. Please try again later.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('juvalu_lang') || 'es';
+
+        window.setLanguage = (lang) => {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('juvalu_lang', lang);
+            document.documentElement.lang = lang;
+
+            const dict = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+        };
+
+        window.toggleMobileMenu = () => {
+            document.getElementById('mobileDrawer').classList.toggle('open');
+        };
+
+        window.closeMobileMenu = () => {
+            document.getElementById('mobileDrawer').classList.remove('open');
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(currentLang);
+
+            // Carousel Logic
+            let currentSlide = 0;
+            const track = document.getElementById('carouselTrack');
+            const totalSlides = document.querySelectorAll('.carousel-slide').length;
+            const indicatorsContainer = document.getElementById('carouselIndicators');
+
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `indicator ${i === 0 ? 'active' : ''}`;
+                dot.onclick = () => goToSlide(i);
+                indicatorsContainer.appendChild(dot);
+            }
+
+            window.moveCarousel = (direction) => {
+                currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+                updateCarousel();
+            };
+
+            const goToSlide = (index) => {
+                currentSlide = index;
+                updateCarousel();
+            };
+
+            const updateCarousel = () => {
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                document.querySelectorAll('.indicator').forEach((dot, index) => {
+                    dot.classList.toggle('active', index === currentSlide);
+                });
+            };
+
+            setInterval(() => moveCarousel(1), 8000);
+
+            // Intersection Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Modal
+            window.toggleModal = () => {
+                const modal = document.getElementById('contacto');
+                const isActive = modal.classList.toggle('modal-active');
+                modal.setAttribute('aria-hidden', String(!isActive));
+                if (isActive) {
+                    document.body.style.overflow = 'hidden';
+                    document.documentElement.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                    document.documentElement.style.overflow = '';
+                }
+            };
+
+            document.getElementById('contacto').addEventListener('click', (e) => {
+                if (e.target.id === 'contacto') toggleModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('contacto');
+                if (e.key === 'Escape' && modal.classList.contains('modal-active')) {
+                    toggleModal();
+                }
+            });
+
+            // Math CAPTCHA
+            let mathNum1, mathNum2, mathResult;
+            function generateMathCaptcha() {
+                mathNum1 = Math.floor(Math.random() * 10) + 1;
+                mathNum2 = Math.floor(Math.random() * 10) + 1;
+                mathResult = mathNum1 + mathNum2;
+                document.getElementById('math-problem').textContent = `${mathNum1} + ${mathNum2} = ?`;
+            }
+            generateMathCaptcha();
+
+            // Form Submission Handler
+            const form = document.getElementById('contactForm');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const dict = TRANSLATIONS[currentLang];
+
+                    const userAnswer = parseInt(document.getElementById('math-answer').value, 10);
+                    if (userAnswer !== mathResult) {
+                        alert(dict.alert_captcha);
+                        generateMathCaptcha();
+                        document.getElementById('math-answer').value = '';
+                        return;
+                    }
+
+                    const formData = new FormData(form);
+                    if (formData.get('botcheck')) {
+                        console.warn('Bot detected via honeypot');
+                        return;
+                    }
+
+                    const button = form.querySelector('button[type="submit"]');
+                    const originalHTML = button.innerHTML;
+                    button.textContent = dict.alert_sending;
+                    button.disabled = true;
+
+                    try {
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        const result = await response.json();
+                        if (response.ok && result.success) {
+                            alert(dict.alert_success);
+                            form.reset();
+                            toggleModal();
+                            generateMathCaptcha();
+                        } else {
+                            console.error('Error al enviar formulario:', result);
+                            alert(dict.alert_error);
+                        }
+                    } catch (error) {
+                        alert(dict.alert_network);
+                    } finally {
+                        button.innerHTML = originalHTML;
+                        button.disabled = false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
