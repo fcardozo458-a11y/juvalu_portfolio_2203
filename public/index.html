@@ -1416,14 +1416,14 @@
 
                 const formData = new FormData(form);
 
-                // Honeypot check
-                if (formData.get('_honey') !== '') {
+                // Honeypot check (Web3Forms botcheck)
+                if (formData.get('botcheck')) {
                     console.warn('Bot detected via honeypot');
                     return; // Fail silently for bots
                 }
 
-                const button = form.querySelector('button');
-                const originalText = button.textContent;
+                const button = form.querySelector('button[type="submit"]');
+                const originalHTML = button.innerHTML;
 
                 button.textContent = 'Enviando...';
                 button.disabled = true;
@@ -1438,18 +1438,19 @@
                     });
 
                     const result = await response.json();
-                    if (result.success) {
+                    if (response.ok && result.success) {
                         alert('✅ ¡Recibido! Nos pondremos en contacto.');
                         form.reset();
                         toggleModal();
                         generateMathCaptcha();
                     } else {
+                        console.error('Error al enviar formulario:', result);
                         alert('❌ Hubo un problema. Por favor, intenta de nuevo.');
                     }
                 } catch (error) {
                     alert('❌ Error de conexión. Intenta más tarde.');
                 } finally {
-                    button.textContent = originalText;
+                    button.innerHTML = originalHTML;
                     button.disabled = false;
                 }
             });
