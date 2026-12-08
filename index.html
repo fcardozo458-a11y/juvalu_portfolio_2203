@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5EQ60Z758"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-N5EQ60Z758');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juvalu | Global Software Engineering, Cloud & Digital Architecture</title>
+    <meta name="description"
+        content="Juvalu engineers scalable web platforms, enterprise SaaS, mobile applications, and cloud APIs for forward-thinking companies worldwide.">
+    <meta name="keywords"
+        content="software engineering, enterprise web development, SaaS architecture, custom mobile apps, UI/UX design, API development, cloud solutions, Juvalu">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://juvalu.com.ar/">
+    <meta property="og:title" content="Juvalu | Global Software Engineering & Digital Architecture">
+    <meta property="og:description"
+        content="We architect and build scalable web platforms, SaaS systems, mobile apps, and enterprise APIs for global businesses.">
+    <meta property="og:image" content="https://juvalu.com.ar/01_Hero_Mockup.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo_juvalu1.png">
+    <link rel="canonical" href="https://juvalu.com.ar/">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-bright: #818cf8;
+            --secondary: #a855f7;
+            --accent: #22d3ee;
+            --bg: #030712;
+            --surface: rgba(15, 23, 42, 0.72);
+            --surface-strong: rgba(15, 23, 42, 0.94);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+            --border-strong: rgba(99, 102, 241, 0.38);
+            --max-w: 1280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND LAYERS --- */
+        .mesh-container {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .bg-images {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            opacity: 0.08;
+            pointer-events: none;
+            background-image:
+                url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+            mix-blend-mode: luminosity;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 130%;
+            height: 130%;
+            top: -15%;
+            left: -15%;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.22) 0, transparent 45%),
+                radial-gradient(at 85% 15%, rgba(168, 85, 247, 0.16) 0, transparent 45%),
+                radial-gradient(at 50% 85%, rgba(34, 211, 238, 0.12) 0, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.9) 0, transparent 70%);
+            filter: blur(70px);
+            animation: moveMesh 22s infinite alternate ease-in-out;
+        }
+
+        @keyframes moveMesh {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+            100% {
+                transform: scale(1.12) rotate(4deg);
+            }
+        }
+
+        .tech-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+            mask-image: radial-gradient(circle at center, black 20%, transparent 82%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 200;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            background: rgba(3, 7, 18, 0.72);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(3, 7, 18, 0.92);
+            border-bottom-color: rgba(99, 102, 241, 0.25);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-img {
+            height: 46px;
+            width: auto;
+            filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.45));
+            transition: transform 0.35s ease;
+        }
+
+        .logo-container:hover .logo-img {
+            transform: scale(1.06);
+        }
+
+        .logo-brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-sub {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 2.2px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.25s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 3px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 2px 10px rgba(99, 102, 241, 0.45);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.32);
+            white-space: nowrap;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer {
+            display: none;
+            position: fixed;
+            top: 79px;
+            left: 0;
+            width: 100%;
+            background: rgba(3, 7, 18, 0.97);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 5% 2rem;
+            z-index: 190;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.65rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* --- SHARED LAYOUT --- */
+        .container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        .section-pad {
+            padding: 100px 5%;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.85rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 130px 5% 80px;
+            position: relative;
+        }
+
+        .hero-grid {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            z-index: 2;
+        }
+
+        .innov-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #c7d2fe;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 1.75rem;
+            letter-spacing: 1.8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.25);
+            }
+        }
+
+        h1 {
+            font-size: clamp(2.75rem, 5.4vw, 4.75rem);
+            line-height: 1.02;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+        }
+
+        h1 span {
+            background: linear-gradient(135deg, #ffffff 10%, var(--primary-bright) 55%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin-bottom: 2.25rem;
+            font-weight: 400;
+        }
+
+        .cta-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-fill {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-fill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(99, 102, 241, 0.55);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(34, 211, 238, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .metric-item strong {
+            display: block;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .metric-item span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Hero Right Card */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+        }
+
+        .architecture-card {
+            background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.65));
+            border: 1px solid rgba(99, 102, 241, 0.28);
+            border-radius: 20px;
+            padding: 28px;
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+        }
+
+        .arch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .arch-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        .arch-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: #4ade80;
+            font-weight: 600;
+        }
+
+        .arch-pillars {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .arch-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: border-color 0.25s, transform 0.25s;
+        }
+
+        .arch-row:hover {
+            border-color: var(--border-strong);
+            transform: translateX(4px);
+        }
+
+        .arch-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(99, 102, 241, 0.14);
+            color: var(--primary-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .arch-row h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+        }
+
+        .arch-row p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* --- ENTERPRISE TRUST STRIP --- */
+        .trust-strip {
+            padding: 28px 5%;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.35);
+        }
+
+        .trust-inner {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .trust-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .trust-badge i {
+            color: var(--accent);
+        }
+
+        /* --- VISION / VALUE STATEMENT --- */
+        .vision-section {
+            padding: 90px 5% 50px;
+            text-align: center;
+        }
+
+        .vision-box {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 46px 40px;
+            border-radius: 22px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border: 1px solid var(--border);
+        }
+
+        .vision-text {
+            font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+            line-height: 1.55;
+            color: #e2e8f0;
+            font-weight: 400;
+        }
+
+        .vision-text span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* --- CAPABILITIES --- */
+        .features-grid {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .feat-item {
+            padding: 34px 30px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .feat-item:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .feat-num {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .feat-item h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feat-item p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        /* --- FEATURED CASE STUDY --- */
+        .case-study {
+            background: rgba(99, 102, 241, 0.03);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .case-grid {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .case-media {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .case-main-img {
+            width: 100%;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+            display: block;
+            object-fit: cover;
+            aspect-ratio: 16 / 10;
+        }
+
+        .case-sub-imgs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .case-sub-imgs img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            object-fit: cover;
+            aspect-ratio: 16 / 10;
+        }
+
+        .case-points {
+            list-style: none;
+            margin: 24px 0 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .case-points li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #cbd5e1;
+            font-size: 0.96rem;
+        }
+
+        .case-points li i {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        /* --- METHODOLOGY --- */
+        .methodology {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .steps-container {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .step-card {
+            padding: 32px 26px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-6px);
+        }
+
+        .step-number {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* --- DYNAMIC PROJECTS --- */
+        .project-grid {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 28px;
+        }
+
+        .project-card {
+            border-radius: 18px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--border);
+            transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-strong);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        .project-img-wrap {
+            overflow: hidden;
+            height: 210px;
+        }
+
+        .project-img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            opacity: 0.88;
+            transition: transform 0.5s, opacity 0.5s;
+        }
+
+        .project-card:hover .project-img {
+            opacity: 1;
+            transform: scale(1.06);
+        }
+
+        .project-info {
+            padding: 26px;
+            flex: 1;
+        }
+
+        .project-cat {
+            font-size: 0.72rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .project-info h3 {
+            margin: 10px 0;
+            font-size: 1.28rem;
+        }
+
+        .project-info p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        /* --- TECH STACK --- */
+        .tech-stack {
+            padding: 70px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .tech-icons {
+            max-width: var(--max-w);
+            margin: 34px auto 0;
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: #cbd5e1;
+            transition: all 0.25s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-3px);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .tech-item i {
+            font-size: 1.25rem;
+            color: var(--accent);
+        }
+
+        .tech-item span {
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        /* --- FINAL CTA --- */
+        .cta-final {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .cta-box-final {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 64px 40px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.12));
+            border: 1px solid rgba(99, 102, 241, 0.35);
+        }
+
+        .cta-box-final h2 {
+            font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        .cta-box-final p {
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.05rem;
+        }
+
+        /* --- CONTACT MODAL --- */
+        .contact-section {
+            position: fixed;
+            inset: 0;
+            background: rgba(3, 7, 18, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            overflow-y: auto;
+            padding: 30px 15px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .contact-section.modal-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .contact-card {
+            background: var(--surface-strong);
+            padding: 46px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 960px;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 40px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            font-size: 1.7rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .contact-info-panel {
+            border-right: 1px solid var(--border);
+            padding-right: 24px;
+        }
+
+        .social-links {
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            color: var(--text);
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: 0.25s;
+        }
+
+        .social-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .social-item i {
+            font-size: 1.35rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        .social-item.whatsapp i { color: #25d366; }
+        .social-item.instagram i { color: #e1306c; }
+        .social-item.email i { color: var(--accent); }
+
+        .social-details h4 {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .social-details span {
+            font-weight: 600;
+            font-size: 0.92rem;
+            word-break: break-word;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            color: white;
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+        }
+
+        .form-group select option {
+            background: #0f172a;
+            color: #ffffff;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .captcha-box {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(99, 102, 241, 0.55);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 75px 5% 36px;
+            background: rgba(3, 7, 18, 0.96);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            max-width: var(--max-w);
+            margin: 0 auto 48px;
+            display: grid;
+            grid-template-columns: 1.8fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-logo img {
+            height: 44px;
+            margin-bottom: 16px;
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.65;
+            max-width: 400px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            transition: color 0.25s, transform 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+            transform: translateX(4px);
+        }
+
+        .footer-links i {
+            width: 18px;
+            color: var(--primary-bright);
+        }
+
+        .footer-bottom {
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding-top: 26px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 0.8px;
+        }
+
+        /* --- REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .case-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .contact-section {
+                align-items: flex-start;
+            }
+
+            .contact-card {
+                grid-template-columns: 1fr;
+                padding: 28px 22px;
+                margin: 10px 0;
+            }
+
+            .contact-info-panel {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 24px;
+            }
+
+            .form-row-2 {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .hero-metrics {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="mesh-container">
+        <div class="mesh-gradient"></div>
+    </div>
+    <div class="bg-images"></div>
+    <div class="tech-grid"></div>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo-container">
+            <img src="logo_juvalu1.png" alt="Juvalu Logo" class="logo-img" onerror="this.style.display='none'">
+            <div class="logo-brand">
+                <span class="logo-text">JUVALU</span>
+                <span class="logo-sub" data-i18n="brand_sub">Digital Engineering</span>
+            </div>
+        </a>
+
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active" data-i18n="nav_home">Inicio</a></li>
+                <li><a href="#soluciones" data-i18n="nav_solutions">Soluciones</a></li>
+                <li><a href="#metodologia" data-i18n="nav_methodology">Metodología</a></li>
+                <li><a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li><a href="javascript:void(0)" onclick="toggleModal()" data-i18n="nav_contact">Contacto</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="lang-switch" role="group" aria-label="Language selector">
+                    <button type="button" class="lang-btn active" data-lang="es" onclick="setLanguage('es')">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+                <a href="javascript:void(0)" onclick="toggleModal()" class="nav-cta" data-i18n="nav_cta">Iniciar Proyecto</a>
+                <button type="button" class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="index.html" onclick="closeMobileMenu()" data-i18n="nav_home">Inicio</a>
+        <a href="#soluciones" onclick="closeMobileMenu()" data-i18n="nav_solutions">Soluciones</a>
+        <a href="#metodologia" onclick="closeMobileMenu()" data-i18n="nav_methodology">Metodología</a>
+        <a href="portfolio.html" onclick="closeMobileMenu()" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="javascript:void(0)" onclick="closeMobileMenu(); toggleModal();" data-i18n="nav_cta">Iniciar Proyecto</a>
+    </div>
+
+    <main>
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="innov-badge reveal">
+                        <span class="pulse-dot"></span>
+                        <span data-i18n="hero_badge">Partner Tecnológico Global · LATAM · US · Europa</span>
+                    </div>
+                    <h1 class="reveal" data-i18n="hero_title">Arquitectura <span>Digital de Escala Global.</span></h1>
+                    <p class="hero-subtitle reveal" data-i18n="hero_subtitle">
+                        Diseñamos y construimos plataformas web SaaS, aplicaciones móviles e integraciones cloud de alto rendimiento para empresas que buscan escalar con precisión técnica.
+                    </p>
+                    <div class="cta-box reveal">
+                        <a href="javascript:void(0)" onclick="toggleModal()" class="btn btn-fill">
+                            <i class="fas fa-rocket"></i>
+                            <span data-i18n="hero_cta_primary">Iniciar Proyecto</span>
+                        </a>
+                        <a href="portfolio.html" class="btn btn-outline">
+                            <i class="fas fa-layer-group"></i>
+                            <span data-i18n="hero_cta_secondary">Ver Casos de Éxito</span>
+                        </a>
+                    </div>
+                    <div class="hero-metrics reveal">
+                        <div class="metric-item">
+                            <strong>End-to-End</strong>
+                            <span data-i18n="metric_1">De arquitectura a producción</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>Cloud & APIs</strong>
+                            <span data-i18n="metric_2">Infraestructura escalable y segura</span>
+                        </div>
+                        <div class="metric-item">
+                            <strong>ES / EN</strong>
+                            <span data-i18n="metric_3">Operación y soporte bilingüe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal">
+                    <div class="architecture-card">
+                        <div class="arch-header">
+                            <span class="arch-title" data-i18n="arch_tag">Enterprise Engineering Stack</span>
+                            <span class="arch-status"><span class="pulse-dot"></span> <span data-i18n="arch_status">Disponible para nuevos proyectos</span></span>
+                        </div>
+                        <div class="arch-pillars">
+                            <div class="arch-row">
+                                <div class="arch-icon"><i class="fas fa-cubes"></i></div>
+                                <div>
+                                    <h4 data-i18n="arch_1_title">Plataformas SaaS & Sistemas Internos</h4>
+                                    <p data-i18n="arch_1_desc">Dashboards ejecutivos, automatización operativa y portales B2B listos para crecer.</p>
+                                </div>
+                            </div>
+                            <div class="arch-row">
+                                <div class="arch-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div>
+                                    <h4 data-i18n="arch_2_title">Seguridad, Rendimiento y Trazabilidad</h4>
+                                    <p data-i18n="arch_2_desc">Arquitecturas modulares con control de acceso, alta disponibilidad y auditoría.</p>
+                                </div>
+                            </div>
+                            <div class="arch-row">
+                                <div class="arch-icon"><i class="fas fa-globe"></i></div>
+                                <div>
+                                    <h4 data-i18n="arch_3_title">Ejecución Ágil sin Fronteras</h4>
+                                    <p data-i18n="arch_3_desc">Entregables semanales transparentes alineados con husos horarios internacionales.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trust-strip">
+            <div class="trust-inner">
+                <span class="trust-label" data-i18n="trust_label">Estándares de Ingeniería</span>
+                <div class="trust-badges">
+                    <div class="trust-badge"><i class="fas fa-check-circle"></i> <span data-i18n="trust_1">Código Limpio & Escalable</span></div>
+                    <div class="trust-badge"><i class="fas fa-lock"></i> <span data-i18n="trust_2">Seguridad por Diseño</span></div>
+                    <div class="trust-badge"><i class="fas fa-tachometer-alt"></i> <span data-i18n="trust_3">Optimización Core Web Vitals</span></div>
+                    <div class="trust-badge"><i class="fas fa-headset"></i> <span data-i18n="trust_4">Acompañamiento Ejecutivo</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision" class="vision-section reveal">
+            <div class="vision-box">
+                <span class="section-eyebrow" data-i18n="vision_eyebrow">Visión Estratégica</span>
+                <p class="vision-text" data-i18n="vision_text">
+                    "Transformamos desafíos operativos complejos en <span>ecosistemas digitales de alto impacto</span>, combinando diseño de producto de clase mundial e ingeniería robusta para que tu empresa compita al nivel de los líderes globales."
+                </p>
+            </div>
+        </section>
+
+        <section id="soluciones" class="section-pad">
+            <div class="section-header reveal">
+                <span class="section-eyebrow" data-i18n="cap_eyebrow">Capacidades</span>
+                <h2 data-i18n="cap_title">Soluciones diseñadas para escalar negocios</h2>
+                <p data-i18n="cap_subtitle">Cada línea de código responde a objetivos comerciales concretos: velocidad operativa, conversión y confiabilidad.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feat-item reveal">
+                    <span class="feat-num">01 / WEB & SAAS</span>
+                    <h3 data-i18n="feat_1_title">Plataformas Web & SaaS</h3>
+                    <p data-i18n="feat_1_desc">Sitios corporativos de alto impacto, portales de clientes y sistemas web a medida preparados para tráfico global.</p>
+                </div>
+                <div class="feat-item reveal">
+                    <span class="feat-num">02 / PRODUCT UI/UX</span>
+                    <h3 data-i18n="feat_2_title">Diseño UI/UX Corporativo</h3>
+                    <p data-i18n="feat_2_desc">Interfaces ejecutivas claras e intuitivas que elevan la percepción de tu marca y maximizan la adopción de usuarios.</p>
+                </div>
+                <div class="feat-item reveal">
+                    <span class="feat-num">03 / MOBILE SYSTEMS</span>
+                    <h3 data-i18n="feat_3_title">Apps a Medida</h3>
+                    <p data-i18n="feat_3_desc">Aplicaciones móviles y de campo de alta precisión, sincronización en tiempo real y funcionamiento fluido.</p>
+                </div>
+                <div class="feat-item reveal">
+                    <span class="feat-num">04 / CLOUD & APIS</span>
+                    <h3 data-i18n="feat_4_title">Integraciones & APIs</h3>
+                    <p data-i18n="feat_4_desc">Conectamos ERPs, CRMs, pasarelas de pago y servicios cloud mediante APIs seguras y automatizaciones confiables.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad case-study">
+            <div class="case-grid">
+                <div class="case-media reveal">
+                    <img src="01_Hero_Mockup.png" alt="GeoMap Pro Dashboard" class="case-main-img">
+                    <div class="case-sub-imgs">
+                        <img src="03_Dashboard.png" alt="GeoMap Pro Analytics">
+                        <img src="geomap_3d_terrain_mockup_1774122865482.png" alt="GeoMap Pro 3D Terrain">
+                    </div>
+                </div>
+                <div class="reveal">
+                    <span class="section-eyebrow" data-i18n="case_eyebrow">Caso de Éxito Destacado</span>
+                    <h2 style="font-size: clamp(2rem, 3.6vw, 2.7rem); font-weight: 800; margin-bottom: 14px;" data-i18n="case_title">
+                        GeoMap Pro: Ingeniería de Precisión en Campo
+                    </h2>
+                    <p style="color: var(--text-muted); font-size: 1rem;" data-i18n="case_desc">
+                        Diseñamos y desarrollamos una solución integral para operaciones de topografía e ingeniería civil con visualización 3D, telemetría RTK y cálculo automático de volúmenes.
+                    </p>
+                    <ul class="case-points">
+                        <li><i class="fas fa-cube"></i> <span data-i18n="case_pt1">Renderizado 3D de terreno y mapas de calor Cut/Fill en tiempo real.</span></li>
+                        <li><i class="fas fa-satellite-dish"></i> <span data-i18n="case_pt2">Gestión RTK multi-zona y telemetría Base/Rover de baja latencia.</span></li>
+                        <li><i class="fas fa-calculator"></i> <span data-i18n="case_pt3">Motor de cálculo de volúmenes (m³) y reportes ejecutivos instantáneos.</span></li>
+                    </ul>
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                        <a href="portfolio.html" class="btn btn-fill">
+                            <span data-i18n="case_btn_1">Explorar Portfolio Completo</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="javascript:void(0)" onclick="toggleModal()" class="btn btn-outline" data-i18n="case_btn_2">
+                            Solicitar Demo / Propuesta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodologia" class="section-pad methodology">
+            <div class="section-header reveal">
+                <span class="section-eyebrow" data-i18n="meth_eyebrow">Proceso de Trabajo</span>
+                <h2 data-i18n="meth_title">Metodología transparente de principio a fin</h2>
+                <p data-i18n="meth_subtitle">Un marco estructurado pensado para dar previsibilidad a directivos, founders y equipos técnicos.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card reveal">
+                    <div class="step-number">01</div>
+                    <h3 data-i18n="step_1_title">Consultoría & Discovery</h3>
+                    <p data-i18n="step_1_desc">Auditamos requerimientos, objetivos comerciales y KPIs para definir una hoja de ruta realista.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">02</div>
+                    <h3 data-i18n="step_2_title">Arquitectura & UX</h3>
+                    <p data-i18n="step_2_desc">Diseñamos la estructura cloud, modelo de datos y prototipos interactivos antes de escribir código.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">03</div>
+                    <h3 data-i18n="step_3_title">Ingeniería Ágil</h3>
+                    <p data-i18n="step_3_desc">Sprints iterativos con demos continuas, pruebas automatizadas y control de calidad.</p>
+                </div>
+                <div class="step-card reveal">
+                    <div class="step-number">04</div>
+                    <h3 data-i18n="step_4_title">Despliegue & Escala</h3>
+                    <p data-i18n="step_4_desc">Puesta en producción segura, monitoreo continuo y evolución evolutiva de tu plataforma.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="section-pad">
+            <div class="section-header reveal">
+                <span class="section-eyebrow" data-i18n="proj_eyebrow">Ecosistemas Digitales</span>
+                <h2 data-i18n="proj_title">Áreas de Impacto</h2>
+                <p data-i18n="proj_subtitle">Soluciones implementadas para impulsar operaciones, ventas y presencia corporativa.</p>
+            </div>
+            <div id="projects-container" class="project-grid">
+                <div style="text-align: center; grid-column: 1/-1; color: var(--text-muted);" data-i18n="proj_loading">
+                    Cargando proyectos innovadores...
+                </div>
+            </div>
+        </section>
+
+        <section class="tech-stack reveal">
+            <div class="section-header" style="margin-bottom: 10px;">
+                <span class="section-eyebrow" data-i18n="tech_eyebrow">Infraestructura Moderna</span>
+                <h2 style="font-size: 1.85rem;" data-i18n="tech_title">Tecnologías Enterprise & Cloud</h2>
+            </div>
+            <div class="tech-icons">
+                <div class="tech-item"><i class="fab fa-react"></i><span>React / Next.js</span></div>
+                <div class="tech-item"><i class="fab fa-node-js"></i><span>Node.js</span></div>
+                <div class="tech-item"><i class="fas fa-code"></i><span>TypeScript</span></div>
+                <div class="tech-item"><i class="fab fa-aws"></i><span>Cloud / AWS</span></div>
+                <div class="tech-item"><i class="fab fa-docker"></i><span>Docker</span></div>
+                <div class="tech-item"><i class="fas fa-database"></i><span>PostgreSQL & MongoDB</span></div>
+                <div class="tech-item"><i class="fas fa-bolt"></i><span>Redis & APIs</span></div>
+            </div>
+        </section>
+
+        <section class="cta-final reveal">
+            <div class="cta-box-final">
+                <span class="section-eyebrow" data-i18n="cta_eyebrow">Próximo Paso</span>
+                <h2 data-i18n="cta_title">¿Listo para construir una plataforma de clase mundial?</h2>
+                <p data-i18n="cta_desc">Contanos tu visión y objetivos de negocio. Te respondemos con una propuesta técnica clara y estimación de tiempos.</p>
+                <a href="javascript:void(0)" onclick="toggleModal()" class="btn btn-fill" style="padding: 1.15rem 2.8rem;">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-i18n="cta_button">Iniciar proyecto ahora</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <section id="contacto" class="contact-section" aria-hidden="true">
+        <div class="contact-card">
+            <button type="button" class="close-modal" onclick="toggleModal()" aria-label="Close">&times;</button>
+
+            <div class="contact-info-panel">
+                <span class="section-eyebrow" data-i18n="modal_eyebrow">Atención Directa</span>
+                <h2 style="margin-bottom: 14px; font-weight: 800; font-size: 1.85rem;" data-i18n="modal_info_title">Conectemos tu proyecto</h2>
+                <p style="color: var(--text-muted); font-size: 0.94rem;" data-i18n="modal_info_desc">
+                    Atendemos consultas empresariales en español e inglés. Elegí tu canal preferido o completá el formulario para recibir una respuesta en menos de 24 h.
+                </p>
+
+                <div class="social-links">
+                    <a href="https://wa.me/542604233892" target="_blank" rel="noopener" class="social-item whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <div class="social-details">
+                            <h4>WhatsApp</h4>
+                            <span>+54 9 2604233892</span>
+                        </div>
+                    </a>
+
+                    <a href="mailto:juvalu.development@gmail.com" class="social-item email">
+                        <i class="far fa-envelope"></i>
+                        <div class="social-details">
+                            <h4>Email</h4>
+                            <span>juvalu.development@gmail.com</span>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/juvalu.development" target="_blank" rel="noopener" class="social-item instagram">
+                        <i class="fab fa-instagram"></i>
+                        <div class="social-details">
+                            <h4>Instagram</h4>
+                            <span>@juvalu.development</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-panel">
+                <h2 style="margin-bottom: 18px; font-weight: 800; font-size: 1.75rem;" data-i18n="modal_form_title">Solicitar Propuesta</h2>
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    <input type="hidden" name="access_key" value="a0bd0fdc-5d7b-4adf-9b59-5eea14cabd31">
+                    <input type="hidden" name="subject" value="¡Nueva solicitud de proyecto en Juvalu!">
+                    <input type="hidden" name="from_name" value="Juvalu Web">
+                    <input type="hidden" name="redirect" value="false">
+
+                    <!-- Honeypot (Invisible para humanos) -->
+                    <div style="display:none;">
+                        <input type="checkbox" name="botcheck">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Nombre completo" data-i18n-placeholder="ph_name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="company" placeholder="Empresa / Organización (opcional)" data-i18n-placeholder="ph_company">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Correo corporativo o personal" data-i18n-placeholder="ph_email" required>
+                        </div>
+                        <div class="form-group">
+                            <select name="project_type" id="projectTypeSelect">
+                                <option value="Plataforma Web / SaaS" data-i18n="opt_web">Plataforma Web / SaaS</option>
+                                <option value="App Móvil a Medida" data-i18n="opt_app">App Móvil a Medida</option>
+                                <option value="Arquitectura API & Cloud" data-i18n="opt_api">Arquitectura API & Cloud</option>
+                                <option value="Diseño UI/UX & Producto" data-i18n="opt_ux">Diseño UI/UX & Producto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea name="message" rows="3" placeholder="Cuéntanos sobre tu proyecto, objetivos y plazos..." data-i18n-placeholder="ph_message" required></textarea>
+                    </div>
+
+                    <!-- Math CAPTCHA -->
+                    <div class="form-group captcha-box">
+                        <label id="math-label" style="margin-bottom: 6px; display: block;">
+                            <span data-i18n="captcha_label">Verificación:</span> <span id="math-problem">5 + 3 = ?</span>
+                        </label>
+                        <input type="number" id="math-answer" placeholder="Tu respuesta" data-i18n-placeholder="ph_captcha" required
+                            style="border-color: var(--primary); padding: 9px 12px;">
+                    </div>
+
+                    <button type="submit" class="btn-send">
+                        <i class="fas fa-paper-plane"></i>
+                        <span data-i18n="btn_send">Enviar Solicitud</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col footer-logo">
+                <img src="logo_juvalu1.png" alt="Juvalu Logo" onerror="this.style.display='none'">
+                <p class="footer-desc" data-i18n="footer_desc">
+                    Estudio global de ingeniería de software y arquitectura digital. Construimos soluciones escalables para empresas ambiciosas en América, Europa y el mundo.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer_nav">Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html" data-i18n="nav_home">Inicio</a></li>
+                    <li><a href="#soluciones" data-i18n="nav_solutions">Soluciones</a></li>
+                    <li><a href="#metodologia" data-i18n="nav_methodology">Metodología</a></li>
+                    <li><a href="portfolio.html" data-i18n="nav_portfolio">Portfolio</a></li>
+                    <li><a href="javascript:void(0)" onclick="toggleModal()" data-i18n="nav_contact">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footer_direct">Contacto Global</h4>
+                <ul class="footer-links">
+                    <li>
+                        <a href="https://wa.me/542604233892" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp"></i> +54 9 2604233892
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:juvalu.development@gmail.com">
+                            <i class="far fa-envelope"></i> juvalu.development@gmail.com
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://instagram.com/juvalu.development" target="_blank" rel="noopener">
+                            <i class="fab fa-instagram"></i> @juvalu.development
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 JUVALU.COM — GLOBAL DIGITAL ENGINEERING LAB</span>
+            <span data-i18n="footer_tz">Disponible en ES / EN · GMT-3 (Compatible US & EU)</span>
+        </div>
+    </footer>
+
+    <script>
+        const TRANSLATIONS = {
+            es: {
+                brand_sub: 'Ingeniería Digital',
+                nav_home: 'Inicio',
+                nav_solutions: 'Soluciones',
+                nav_methodology: 'Metodología',
+                nav_portfolio: 'Portfolio',
+                nav_contact: 'Contacto',
+                nav_cta: 'Iniciar Proyecto',
+                hero_badge: 'Partner Tecnológico Global · LATAM · US · Europa',
+                hero_title: 'Arquitectura <span>Digital de Escala Global.</span>',
+                hero_subtitle: 'Diseñamos y construimos plataformas web SaaS, aplicaciones móviles e integraciones cloud de alto rendimiento para empresas que buscan escalar con precisión técnica.',
+                hero_cta_primary: 'Iniciar Proyecto',
+                hero_cta_secondary: 'Ver Casos de Éxito',
+                metric_1: 'De arquitectura a producción',
+                metric_2: 'Infraestructura escalable y segura',
+                metric_3: 'Operación y soporte bilingüe',
+                arch_tag: 'Enterprise Engineering Stack',
+                arch_status: 'Disponible para nuevos proyectos',
+                arch_1_title: 'Plataformas SaaS & Sistemas Internos',
+                arch_1_desc: 'Dashboards ejecutivos, automatización operativa y portales B2B listos para crecer.',
+                arch_2_title: 'Seguridad, Rendimiento y Trazabilidad',
+                arch_2_desc: 'Arquitecturas modulares con control de acceso, alta disponibilidad y auditoría.',
+                arch_3_title: 'Ejecución Ágil sin Fronteras',
+                arch_3_desc: 'Entregables semanales transparentes alineados con husos horarios internacionales.',
+                trust_label: 'Estándares de Ingeniería',
+                trust_1: 'Código Limpio & Escalable',
+                trust_2: 'Seguridad por Diseño',
+                trust_3: 'Optimización Core Web Vitals',
+                trust_4: 'Acompañamiento Ejecutivo',
+                vision_eyebrow: 'Visión Estratégica',
+                vision_text: '"Transformamos desafíos operativos complejos en <span>ecosistemas digitales de alto impacto</span>, combinando diseño de producto de clase mundial e ingeniería robusta para que tu empresa compita al nivel de los líderes globales."',
+                cap_eyebrow: 'Capacidades',
+                cap_title: 'Soluciones diseñadas para escalar negocios',
+                cap_subtitle: 'Cada línea de código responde a objetivos comerciales concretos: velocidad operativa, conversión y confiabilidad.',
+                feat_1_title: 'Plataformas Web & SaaS',
+                feat_1_desc: 'Sitios corporativos de alto impacto, portales de clientes y sistemas web a medida preparados para tráfico global.',
+                feat_2_title: 'Diseño UI/UX Corporativo',
+                feat_2_desc: 'Interfaces ejecutivas claras e intuitivas que elevan la percepción de tu marca y maximizan la adopción de usuarios.',
+                feat_3_title: 'Apps a Medida',
+                feat_3_desc: 'Aplicaciones móviles y de campo de alta precisión, sincronización en tiempo real y funcionamiento fluido.',
+                feat_4_title: 'Integraciones & APIs',
+                feat_4_desc: 'Conectamos ERPs, CRMs, pasarelas de pago y servicios cloud mediante APIs seguras y automatizaciones confiables.',
+                case_eyebrow: 'Caso de Éxito Destacado',
+                case_title: 'GeoMap Pro: Ingeniería de Precisión en Campo',
+                case_desc: 'Diseñamos y desarrollamos una solución integral para operaciones de topografía e ingeniería civil con visualización 3D, telemetría RTK y cálculo automático de volúmenes.',
+                case_pt1: 'Renderizado 3D de terreno y mapas de calor Cut/Fill en tiempo real.',
+                case_pt2: 'Gestión RTK multi-zona y telemetría Base/Rover de baja latencia.',
+                case_pt3: 'Motor de cálculo de volúmenes (m³) y reportes ejecutivos instantáneos.',
+                case_btn_1: 'Explorar Portfolio Completo',
+                case_btn_2: 'Solicitar Propuesta',
+                meth_eyebrow: 'Proceso de Trabajo',
+                meth_title: 'Metodología transparente de principio a fin',
+                meth_subtitle: 'Un marco estructurado pensado para dar previsibilidad a directivos, founders y equipos técnicos.',
+                step_1_title: 'Consultoría & Discovery',
+                step_1_desc: 'Auditamos requerimientos, objetivos comerciales y KPIs para definir una hoja de ruta realista.',
+                step_2_title: 'Arquitectura & UX',
+                step_2_desc: 'Diseñamos la estructura cloud, modelo de datos y prototipos interactivos antes de escribir código.',
+                step_3_title: 'Ingeniería Ágil',
+                step_3_desc: 'Sprints iterativos con demos continuas, pruebas automatizadas y control de calidad.',
+                step_4_title: 'Despliegue & Escala',
+                step_4_desc: 'Puesta en producción segura, monitoreo continuo y evolución de tu plataforma.',
+                proj_eyebrow: 'Ecosistemas Digitales',
+                proj_title: 'Áreas de Impacto',
+                proj_subtitle: 'Soluciones implementadas para impulsar operaciones, ventas y presencia corporativa.',
+                proj_loading: 'Cargando proyectos innovadores...',
+                tech_eyebrow: 'Infraestructura Moderna',
+                tech_title: 'Tecnologías Enterprise & Cloud',
+                cta_eyebrow: 'Próximo Paso',
+                cta_title: '¿Listo para construir una plataforma de clase mundial?',
+                cta_desc: 'Contanos tu visión y objetivos de negocio. Te respondemos con una propuesta técnica clara y estimación de tiempos.',
+                cta_button: 'Iniciar proyecto ahora',
+                modal_eyebrow: 'Atención Directa',
+                modal_info_title: 'Conectemos tu proyecto',
+                modal_info_desc: 'Atendemos consultas empresariales en español e inglés. Elegí tu canal preferido o completá el formulario para recibir una respuesta en menos de 24 h.',
+                modal_form_title: 'Solicitar Propuesta',
+                ph_name: 'Nombre completo',
+                ph_company: 'Empresa / Organización (opcional)',
+                ph_email: 'Correo corporativo o personal',
+                ph_message: 'Cuéntanos sobre tu proyecto, objetivos y plazos...',
+                ph_captcha: 'Tu respuesta',
+                opt_web: 'Plataforma Web / SaaS',
+                opt_app: 'App Móvil a Medida',
+                opt_api: 'Arquitectura API & Cloud',
+                opt_ux: 'Diseño UI/UX & Producto',
+                captcha_label: 'Verificación:',
+                btn_send: 'Enviar Solicitud',
+                footer_desc: 'Estudio global de ingeniería de software y arquitectura digital. Construimos soluciones escalables para empresas ambiciosas en América, Europa y el mundo.',
+                footer_nav: 'Navegación',
+                footer_direct: 'Contacto Global',
+                footer_tz: 'Disponible en ES / EN · GMT-3 (Compatible US & EU)',
+                alert_captcha: '❌ Respuesta incorrecta del desafío matemático. Por favor, intenta de nuevo.',
+                alert_sending: 'Enviando...',
+                alert_success: '✅ ¡Recibido! Nos pondremos en contacto.',
+                alert_error: '❌ Hubo un problema. Por favor, intenta de nuevo.',
+                alert_network: '❌ Error de conexión. Intenta más tarde.'
+            },
+            en: {
+                brand_sub: 'Digital Engineering',
+                nav_home: 'Home',
+                nav_solutions: 'Solutions',
+                nav_methodology: 'Methodology',
+                nav_portfolio: 'Portfolio',
+                nav_contact: 'Contact',
+                nav_cta: 'Start Project',
+                hero_badge: 'Global Engineering Partner · Americas · Europe · Worldwide',
+                hero_title: 'Global-Scale <span>Digital Architecture.</span>',
+                hero_subtitle: 'We design and engineer high-performance SaaS web platforms, mobile applications, and cloud APIs for ambitious companies scaling worldwide.',
+                hero_cta_primary: 'Start a Project',
+                hero_cta_secondary: 'View Case Studies',
+                metric_1: 'Architecture to production',
+                metric_2: 'Scalable & secure infrastructure',
+                metric_3: 'Bilingual EN / ES delivery',
+                arch_tag: 'Enterprise Engineering Stack',
+                arch_status: 'Accepting new enterprise projects',
+                arch_1_title: 'SaaS Platforms & Internal Systems',
+                arch_1_desc: 'Executive dashboards, workflow automation, and B2B portals built to scale.',
+                arch_2_title: 'Security, Speed & Reliability',
+                arch_2_desc: 'Modular architectures with role-based access control, uptime focus, and auditability.',
+                arch_3_title: 'Borderless Agile Execution',
+                arch_3_desc: 'Transparent weekly milestones aligned with US, European, and LATAM time zones.',
+                trust_label: 'Engineering Standards',
+                trust_1: 'Clean & Scalable Code',
+                trust_2: 'Security by Design',
+                trust_3: 'Core Web Vitals Tuned',
+                trust_4: 'Executive Advisory',
+                vision_eyebrow: 'Strategic Vision',
+                vision_text: '"We turn complex operational challenges into <span>high-impact digital ecosystems</span>, uniting world-class product design and resilient engineering so your company competes alongside global market leaders."',
+                cap_eyebrow: 'Capabilities',
+                cap_title: 'Solutions engineered for business growth',
+                cap_subtitle: 'Every engineering decision serves measurable business outcomes: operational velocity, conversion, and reliability.',
+                feat_1_title: 'Web & SaaS Platforms',
+                feat_1_desc: 'High-converting corporate platforms, client portals, and custom web applications built for global traffic.',
+                feat_2_title: 'Enterprise UI/UX Design',
+                feat_2_desc: 'Crisp, executive-ready interfaces that elevate brand authority and drive user adoption.',
+                feat_3_title: 'Custom Mobile Apps',
+                feat_3_desc: 'Precision mobile and field applications with real-time synchronization and fluid performance.',
+                feat_4_title: 'API & Cloud Integrations',
+                feat_4_desc: 'Seamless bridges across ERPs, CRMs, payment gateways, and cloud services via secure APIs.',
+                case_eyebrow: 'Featured Case Study',
+                case_title: 'GeoMap Pro: Field Engineering Precision',
+                case_desc: 'End-to-end engineering software for surveying and civil operations featuring real-time 3D terrain visualization, RTK telemetry, and automated volumetric analytics.',
+                case_pt1: 'Real-time 3D terrain mesh rendering and Cut/Fill heatmaps.',
+                case_pt2: 'Multi-zone RTK management and low-latency Base/Rover telemetry.',
+                case_pt3: 'Instant volumetric calculations (m³) and executive field reporting.',
+                case_btn_1: 'Explore Full Portfolio',
+                case_btn_2: 'Request Proposal',
+                meth_eyebrow: 'How We Work',
+                meth_title: 'Transparent delivery from kickoff to scale',
+                meth_subtitle: 'A structured engineering framework designed to give executives, founders, and CTOs full predictability.',
+                step_1_title: 'Discovery & Strategy',
+                step_1_desc: 'We align technical requirements, business goals, and KPIs into an actionable roadmap.',
+                step_2_title: 'Architecture & UX',
+                step_2_desc: 'We blueprint cloud topology, data models, and interactive prototypes before writing code.',
+                step_3_title: 'Agile Engineering',
+                step_3_desc: 'Iterative sprints with continuous demos, automated QA, and code reviews.',
+                step_4_title: 'Launch & Scale',
+                step_4_desc: 'Hardened production rollout, continuous monitoring, and long-term evolution.',
+                proj_eyebrow: 'Digital Ecosystems',
+                proj_title: 'Focus Areas',
+                proj_subtitle: 'Proven architectures built to accelerate operations, revenue, and digital presence.',
+                proj_loading: 'Loading featured ecosystems...',
+                tech_eyebrow: 'Modern Infrastructure',
+                tech_title: 'Enterprise & Cloud Stack',
+                cta_eyebrow: 'Next Step',
+                cta_title: 'Ready to build a world-class digital platform?',
+                cta_desc: 'Share your vision and business goals. We will reply within 24 hours with a clear technical proposal and timeline.',
+                cta_button: 'Start project now',
+                modal_eyebrow: 'Direct Channel',
+                modal_info_title: "Let's discuss your project",
+                modal_info_desc: 'We work with leadership teams in English and Spanish. Reach us directly or submit the brief for a response within 24 hours.',
+                modal_form_title: 'Request a Proposal',
+                ph_name: 'Full name',
+                ph_company: 'Company / Organization (optional)',
+                ph_email: 'Work or personal email',
+                ph_message: 'Tell us about your project, goals, and target timeline...',
+                ph_captcha: 'Your answer',
+                opt_web: 'Web Platform / SaaS',
+                opt_app: 'Custom Mobile App',
+                opt_api: 'API & Cloud Architecture',
+                opt_ux: 'UI/UX Product Design',
+                captcha_label: 'Verification:',
+                btn_send: 'Send Request',
+                footer_desc: 'Global software engineering and digital architecture studio. Building scalable platforms for ambitious companies across the Americas, Europe, and beyond.',
+                footer_nav: 'Navigation',
+                footer_direct: 'Global Contact',
+                footer_tz: 'Available in EN / ES · GMT-3 (US & EU overlap)',
+                alert_captcha: '❌ Incorrect math verification answer. Please try again.',
+                alert_sending: 'Sending...',
+                alert_success: '✅ Received! Our team will contact you shortly.',
+                alert_error: '❌ Something went wrong. Please try again.',
+                alert_network: '❌ Connection error. Please try again later.'
+            }
+        };
+
+        let currentLang = localStorage.getItem('juvalu_lang') || 'es';
+
+        window.setLanguage = (lang) => {
+            if (!TRANSLATIONS[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('juvalu_lang', lang);
+            document.documentElement.lang = lang;
+
+            const dict = TRANSLATIONS[lang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key] !== undefined) {
+                    el.setAttribute('placeholder', dict[key]);
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+        };
+
+        window.toggleMobileMenu = () => {
+            document.getElementById('mobileDrawer').classList.toggle('open');
+        };
+
+        window.closeMobileMenu = () => {
+            document.getElementById('mobileDrawer').classList.remove('open');
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(currentLang);
+
+            // Navbar scroll state
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('scrolled', window.scrollY > 20);
+            });
+
+            // IntersectionObserver reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.06,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+            // Dynamic Projects Loading (preserved from /api/projects)
+            async function loadProjects() {
+                try {
+                    const response = await fetch('/api/projects');
+                    const projects = await response.json();
+                    const container = document.getElementById('projects-container');
+
+                    if (!Array.isArray(projects) || projects.length === 0) {
+                        container.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">${currentLang === 'en' ? 'More case studies coming soon...' : 'Próximamente más proyectos...'}</p>`;
+                        return;
+                    }
+
+                    container.innerHTML = '';
+                    projects.forEach(p => {
+                        const card = document.createElement('div');
+                        card.className = 'project-card reveal';
+
+                        const imgWrap = document.createElement('div');
+                        imgWrap.className = 'project-img-wrap';
+
+                        const img = document.createElement('img');
+                        img.className = 'project-img';
+                        img.src = p.img || '';
+                        img.alt = p.title || 'Juvalu Project';
+                        img.onerror = function () {
+                            this.src = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800';
+                        };
+                        imgWrap.appendChild(img);
+
+                        const info = document.createElement('div');
+                        info.className = 'project-info';
+
+                        const cat = document.createElement('span');
+                        cat.className = 'project-cat';
+                        cat.textContent = p.category || '';
+
+                        const title = document.createElement('h3');
+                        title.textContent = p.title || '';
+
+                        const desc = document.createElement('p');
+                        desc.textContent = p.desc || '';
+
+                        info.append(cat, title, desc);
+                        card.append(imgWrap, info);
+                        container.appendChild(card);
+                        observer.observe(card);
+                    });
+                } catch (error) {
+                    console.error('Error loading projects:', error);
+                    document.getElementById('projects-container').innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">${currentLang === 'en' ? 'Unable to load projects right now.' : 'Error al cargar proyectos.'}</p>`;
+                }
+            }
+
+            loadProjects();
+
+            // Modal Functionality
+            window.toggleModal = () => {
+                const modal = document.getElementById('contacto');
+                const isActive = modal.classList.toggle('modal-active');
+                modal.setAttribute('aria-hidden', String(!isActive));
+                if (isActive) {
+                    document.body.style.overflow = 'hidden';
+                    document.documentElement.style.overflow = 'hidden';
+                } else {
+                    document.body.style.overflow = '';
+                    document.documentElement.style.overflow = '';
+                }
+            };
+
+            document.getElementById('contacto').addEventListener('click', (e) => {
+                if (e.target.id === 'contacto') toggleModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                const modal = document.getElementById('contacto');
+                if (e.key === 'Escape' && modal.classList.contains('modal-active')) {
+                    toggleModal();
+                }
+            });
+
+            // Math CAPTCHA Logic
+            let mathNum1, mathNum2, mathResult;
+            function generateMathCaptcha() {
+                mathNum1 = Math.floor(Math.random() * 10) + 1;
+                mathNum2 = Math.floor(Math.random() * 10) + 1;
+                mathResult = mathNum1 + mathNum2;
+                document.getElementById('math-problem').textContent = `${mathNum1} + ${mathNum2} = ?`;
+            }
+            generateMathCaptcha();
+
+            // Form Submission Handler (Web3Forms + botcheck + Math CAPTCHA)
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const dict = TRANSLATIONS[currentLang];
+
+                const userAnswer = parseInt(document.getElementById('math-answer').value, 10);
+                if (userAnswer !== mathResult) {
+                    alert(dict.alert_captcha);
+                    generateMathCaptcha();
+                    document.getElementById('math-answer').value = '';
+                    return;
+                }
+
+                const formData = new FormData(form);
+
+                // Honeypot check (Web3Forms botcheck)
+                if (formData.get('botcheck')) {
+                    console.warn('Bot detected via honeypot');
+                    return;
+                }
+
+                const button = form.querySelector('button[type="submit"]');
+                const originalHTML = button.innerHTML;
+
+                button.textContent = dict.alert_sending;
+                button.disabled = true;
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    const result = await response.json();
+                    if (response.ok && result.success) {
+                        alert(dict.alert_success);
+                        form.reset();
+                        toggleModal();
+                        generateMathCaptcha();
+                    } else {
+                        console.error('Error al enviar formulario:', result);
+                        alert(dict.alert_error);
+                    }
+                } catch (error) {
+                    alert(dict.alert_network);
+                } finally {
+                    button.innerHTML = originalHTML;
+                    button.disabled = false;
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
